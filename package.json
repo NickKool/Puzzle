@@ -1,0 +1,32 @@
+{
+  "name": "rss-puzzle",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "prepare": "husky install",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write .",
+    "ci:format": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.7.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js}": [
+      "prettier --write"
+    ],
+    "*.{css,html,json,md}": [
+      "prettier --write"
+    ]
+  },
+  "validate-branch-name": {
+    "pattern": "^(feature|fix|chore|docs|refactor)/[a-z0-9-]+$",
+    "errorMsg": "Branch name must match: feature|fix|chore|docs|refactor/[a-z0-9-]+"
+  }
+}
