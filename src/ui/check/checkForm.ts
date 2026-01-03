@@ -4,7 +4,6 @@ function checkForm(inputs: HTMLInputElement[], submitButton: HTMLButtonElement):
     const value = input.value.trim();
     if (value === '') return false;
 
-    // Явная проверка pattern через regex
     const { pattern } = input;
     if (pattern) {
       const regex = new RegExp(pattern);

@@ -1,52 +1,34 @@
-import createInput from '../ui/input';
-import createLabel from '../ui/label';
+import dataForm from './dataform';
+import createForm from './createForm';
 import createButton from '../ui/button';
 import checkFormButton from '../ui/check/checkFormButton';
-import inputValid from '../ui/error/inputValid';
+import localForm from './localForm';
 
 function logoForm(): HTMLFormElement {
   const formLogo: HTMLFormElement = document.createElement('form');
   formLogo.classList.add('logo-form__form');
 
-  const labelName = createLabel('Name: ', 'logo-name');
-  const inputName = createInput({
-    id: 'logo-name',
-    placeholder: 'Name',
-    required: true,
-    pattern: '^[A-Z][a-zA-Z\\-]*$',
-    title:
-      'Invalid format. Use only Latin characters and hyphens, starting with a capital letter (e.g., John-Smith).',
-    minLength: 3,
-  });
-
-  const errorName = inputValid(inputName);
-
-  const labelSurname = createLabel('Surname: ', 'logo-surname');
-  const inputSurname = createInput({
-    id: 'logo-surname',
-    placeholder: 'Surname',
-    required: true,
-    pattern: '^[A-Z][a-zA-Z\\-]*$',
-    title:
-      'Invalid format. Use only Latin characters and hyphens, starting with a capital letter (e.g., John-Smith).',
-    minLength: 4,
-  });
-
-  const errorSurname = inputValid(inputSurname);
+  const nameForm = createForm(dataForm.name);
+  const surnameForm = createForm(dataForm.surname);
 
   const buttonSubmit = createButton('Login', 'submit');
   buttonSubmit.classList.add('logo-form__button');
   buttonSubmit.disabled = true;
 
-  checkFormButton([inputName, inputSurname], buttonSubmit);
+  checkFormButton([nameForm.input, surnameForm.input], buttonSubmit);
+
+  buttonSubmit.addEventListener('click', (e) => {
+    e.preventDefault();
+    localForm(nameForm.input.value, surnameForm.input.value);
+  });
 
   formLogo.append(
-    labelName,
-    inputName,
-    errorName,
-    labelSurname,
-    inputSurname,
-    errorSurname,
+    nameForm.label,
+    nameForm.input,
+    nameForm.error,
+    surnameForm.label,
+    surnameForm.input,
+    surnameForm.error,
     buttonSubmit,
   );
 

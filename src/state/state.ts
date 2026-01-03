@@ -1,14 +1,14 @@
-export interface User {
+export type User = {
   name: string;
   surname: string;
-}
+};
 
-export interface State {
+export type State = {
   loggedIn: boolean;
   user: User | null;
-}
+};
 
-export const initialState: State = {
+export const state: State = {
   loggedIn: false,
   user: null,
 };
