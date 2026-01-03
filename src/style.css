@@ -60,3 +60,14 @@ body {
 .input--invalid {
   border-color: #e53935;
 }
+
+/*start page*/
+
+.start-page {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f9dbfb;
+}

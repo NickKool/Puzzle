@@ -4,7 +4,7 @@ import createButton from '../ui/button';
 import checkFormButton from '../ui/check/checkFormButton';
 import localForm from './localForm';
 
-function logoForm(): HTMLFormElement {
+function logoForm(onSuccess: () => void): HTMLFormElement {
   const formLogo: HTMLFormElement = document.createElement('form');
   formLogo.classList.add('logo-form__form');
 
@@ -20,6 +20,7 @@ function logoForm(): HTMLFormElement {
   buttonSubmit.addEventListener('click', (e) => {
     e.preventDefault();
     localForm(nameForm.input.value, surnameForm.input.value);
+    onSuccess();
   });
 
   formLogo.append(
