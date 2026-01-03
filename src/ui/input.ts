@@ -1,25 +1,30 @@
 interface InputProps {
   id: string;
   placeholder: string;
-  error: string;
+  required: boolean;
+  pattern: string;
+  title: string;
+  minLength: number;
 }
 
-function createInput({ id, placeholder, error }: InputProps): HTMLInputElement {
+function createInput({
+  id,
+  placeholder,
+  required,
+  pattern,
+  title,
+  minLength,
+}: InputProps): HTMLInputElement {
   const input = document.createElement('input');
 
   input.type = 'text';
   input.id = id;
   input.placeholder = placeholder;
-  input.required = true;
+  input.required = required;
+  input.pattern = pattern;
+  input.title = title;
+  input.minLength = minLength;
 
-  input.oninvalid = function handleInvalid(ev: Event) {
-    const target = ev.currentTarget as HTMLInputElement;
-    target.setCustomValidity(error);
-  };
-
-  input.oninput = function handleInput(ev: Event) {
-    (ev.currentTarget as HTMLInputElement).setCustomValidity('');
-  };
   return input;
 }
 
