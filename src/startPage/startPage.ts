@@ -1,24 +1,14 @@
-import { state } from '../state/state';
-import createButton from '../ui/button';
+import header from '../page/header';
+import basic from '../page/basic';
 
-function startPage(onLogout: () => void): HTMLDivElement {
-  const container = document.createElement('div');
-  const title = document.createElement('h2');
-  title.textContent = `Добро пожаловать, ${state.user?.name} ${state.user?.surname}!`;
+function startPage(divPage: HTMLDivElement, onLogout: () => void): HTMLDivElement {
+  const headerElement = header(onLogout);
+  const basicElement = basic();
 
-  const button = createButton('Exit', 'button');
-  button.classList.add('logo-form__button');
-  button.addEventListener('click', () => {
-    state.loggedIn = false;
-    state.user = null;
-    localStorage.removeItem('user');
-    onLogout();
-  });
+  divPage.appendChild(headerElement);
+  divPage.appendChild(basicElement);
 
-  container.appendChild(title);
-  container.appendChild(button);
-
-  return container;
+  return divPage;
 }
 
 export default startPage;

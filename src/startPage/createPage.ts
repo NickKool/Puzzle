@@ -5,7 +5,7 @@ function createPage(container: HTMLDivElement, onLogout: () => void): void {
   divPage.classList.add('start-page');
 
   container.appendChild<HTMLDivElement>(divPage);
-  divPage.appendChild<HTMLDivElement>(startPage(onLogout));
+  divPage.appendChild<HTMLDivElement>(startPage(divPage, onLogout));
 }
 
 export default createPage;
