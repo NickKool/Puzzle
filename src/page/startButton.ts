@@ -6,7 +6,7 @@ function startButton(container: HTMLDivElement): HTMLButtonElement {
   button.classList.add('basic__start-button');
 
   button.addEventListener('mouseenter', () => {
-    button.style.backgroundColor = '#60ff44ff';
+    button.style.backgroundColor = '#4caf50';
     button.style.transform = 'scale(1.2)';
     button.style.transition = 'background-color 0.2s ease, transform 0.2s ease';
   });

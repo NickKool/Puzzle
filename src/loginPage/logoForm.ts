@@ -23,7 +23,7 @@ function logoForm(onSuccess: () => void): HTMLFormElement {
     onSuccess();
   });
   buttonSubmit.addEventListener('mouseenter', () => {
-    buttonSubmit.style.backgroundColor = '#60ff44ff';
+    buttonSubmit.style.backgroundColor = '#4caf50';
   });
   buttonSubmit.addEventListener('mouseleave', () => {
     buttonSubmit.style.backgroundColor = '';

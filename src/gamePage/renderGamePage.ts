@@ -1,11 +1,11 @@
 import gamePageElement from './gamePageElement';
 
-function renderGamePage(container: HTMLDivElement) {
+async function renderGamePage(container: HTMLDivElement) {
   while (container.firstChild) {
     container.removeChild(container.firstChild);
   }
 
-  const gameElement = gamePageElement();
+  const gameElement = await gamePageElement();
   container.appendChild(gameElement);
 }
 
