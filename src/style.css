@@ -164,7 +164,13 @@ body {
   background-color: #e1e0e0b6;
   font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s ease;
+  transform: scale(1);
+}
+.basic__start-button:hover {
+  background-color: #4caf50;
+  transform: scale(1.2);
+  transition: all 0.2s ease;
 }
 
 /* game page */
@@ -255,12 +261,13 @@ body {
   transform: none;
   box-shadow: none;
   cursor: pointer;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .check-button {
-  background-color: #ff9800;
-  color: white;
-  border: none;
+  background-color: #e1e0e0b6;
+  border: black 2px solid;
   padding: 15px 30px;
   border-radius: 8px;
   font-size: 18px;
@@ -274,6 +281,6 @@ body {
 }
 
 .check-button:hover {
-  background-color: #f57c00;
+  background-color: #4caf50;
   transform: scale(1.2);
 }
