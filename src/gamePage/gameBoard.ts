@@ -2,6 +2,7 @@ import createSourceBlock from '../gameBoard/sourceBlock';
 import createResultBlock from '../gameBoard/resultBlock';
 import createCheckButton from '../gameBoard/checkButton';
 import { shuffleArray, splitSentence } from '../gameBoard/utils';
+import header from '../page/header';
 
 interface GameState {
   originalWords: string[];
@@ -19,7 +20,7 @@ function createGameBoard(sentence: string): HTMLDivElement {
   gameState.shuffledWords = shuffleArray(gameState.originalWords);
 
   const gameBoard = document.createElement('div');
-  gameBoard.className = 'game-board';
+  gameBoard.classList.add('game-board');
 
   const { block: resultBlock, container: resultContainer } = createResultBlock();
   const sourceBlock = createSourceBlock(
@@ -28,6 +29,8 @@ function createGameBoard(sentence: string): HTMLDivElement {
     gameState.selectedWords,
   );
 
+  const headerElement = header(() => {});
+  gameBoard.appendChild(headerElement);
   gameBoard.appendChild(resultBlock);
   gameBoard.appendChild(sourceBlock);
 

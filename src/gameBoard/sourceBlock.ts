@@ -6,14 +6,14 @@ function createSourceBlock(
   selectedWords: string[],
 ): HTMLDivElement {
   const sourceBlock = document.createElement('div');
-  sourceBlock.className = 'source-words';
+  sourceBlock.classList.add('source-words');
 
   const sourceTitle = document.createElement('h3');
   sourceTitle.textContent = 'Available words:';
   sourceBlock.appendChild(sourceTitle);
 
   const sourceWordsContainer = document.createElement('div');
-  sourceWordsContainer.className = 'source-words-container';
+  sourceWordsContainer.classList.add('source-words-container');
 
   shuffledWords.forEach((word) => {
     const card = createWordCard(word, () => {

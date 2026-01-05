@@ -9,7 +9,6 @@ function header(onLogout: () => void): HTMLDivElement {
   headerElement.appendChild(logo);
 
   const button = exitButton(onLogout);
-  button.classList.add('header__button-exit');
   headerElement.appendChild(button);
 
   return headerElement;

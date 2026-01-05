@@ -1,6 +1,6 @@
 function createCheckButton(selectedWords: string[], originalWords: string[]): HTMLButtonElement {
   const checkButton = document.createElement('button');
-  checkButton.className = 'check-button';
+  checkButton.classList.add('check-button');
   checkButton.textContent = 'Check';
 
   checkButton.addEventListener('click', () => {

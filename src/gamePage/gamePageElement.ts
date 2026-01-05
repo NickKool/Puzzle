@@ -3,7 +3,7 @@ import { gameManager } from '../data/gameState';
 
 async function gamePageElement(): Promise<HTMLDivElement> {
   const gameDiv = document.createElement('div');
-  gameDiv.className = 'game-container';
+  gameDiv.classList.add('game-container');
 
   try {
     await gameManager.initializeGame(1);
