@@ -254,6 +254,7 @@ body {
   background-color: #4caf50;
   transform: none;
   box-shadow: none;
+  cursor: pointer;
 }
 
 .check-button {

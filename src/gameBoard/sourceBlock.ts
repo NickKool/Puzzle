@@ -1,4 +1,5 @@
 import createWordCard from '../gamePage/wordCard';
+import cardClick from './cardClick';
 
 function createSourceBlock(
   shuffledWords: string[],
@@ -16,14 +17,9 @@ function createSourceBlock(
   sourceWordsContainer.classList.add('source-words-container');
 
   shuffledWords.forEach((word) => {
-    const card = createWordCard(word, () => {
-      selectedWords.push(word);
-      sourceWordsContainer.removeChild(card);
-      resultContainer.appendChild(card);
-      card.style.opacity = '1';
-      card.style.cursor = 'default';
-    });
-
+    const card = createWordCard(word, () =>
+      cardClick(card, word, resultContainer, sourceWordsContainer, selectedWords),
+    );
     sourceWordsContainer.appendChild(card);
   });
 
