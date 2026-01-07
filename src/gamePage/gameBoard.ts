@@ -9,7 +9,7 @@ import { shuffleArray, splitSentence } from '../gameBoard/utils';
 import { gameManager } from '../data/gameState';
 import header from '../page/header';
 
-interface GameState {
+export interface GameState {
   originalWords: string[];
   shuffledWords: string[];
   selectedWords: string[];
@@ -110,6 +110,7 @@ function createGameBoardInternal(sentence: string): HTMLDivElement {
 
   return gameBoard;
 }
+
 function createGameBoard(sentence: string): HTMLDivElement {
   return createGameBoardInternal(sentence);
 }
