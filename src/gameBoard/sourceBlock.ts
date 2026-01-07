@@ -1,10 +1,12 @@
 import createWordCard from '../gamePage/wordCard';
 import cardClick from './cardClick';
+import type { CheckButtonWithUpdateState } from './checkButton';
 
 function createSourceBlock(
   shuffledWords: string[],
   resultContainer: HTMLDivElement,
   selectedWords: string[],
+  checkButton?: CheckButtonWithUpdateState,
 ): HTMLDivElement {
   const sourceBlock = document.createElement('div');
   sourceBlock.classList.add('source-words');
@@ -18,7 +20,7 @@ function createSourceBlock(
 
   shuffledWords.forEach((word) => {
     const card = createWordCard(word, () =>
-      cardClick(card, word, resultContainer, sourceWordsContainer, selectedWords),
+      cardClick(card, word, resultContainer, sourceWordsContainer, selectedWords, checkButton),
     );
     sourceWordsContainer.appendChild(card);
   });
