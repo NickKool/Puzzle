@@ -284,3 +284,35 @@ body {
   background-color: #4caf50;
   transform: scale(1.2);
 }
+
+.continue-button {
+  background-color: #e1e0e0b6;
+  border: black 2px solid;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: not-allowed;
+  transition: all 0.2s ease;
+  align-self: center;
+  min-width: 150px;
+  transform: scale(1);
+  opacity: 0.6;
+}
+
+.continue-button:disabled {
+  background-color: #e1e0e0b6;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.continue-button--active {
+  background-color: #4caf50 !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+}
+
+.continue-button--active:hover {
+  background-color: #45a049;
+  transform: scale(1.2);
+}

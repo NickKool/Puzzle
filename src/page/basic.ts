@@ -10,7 +10,7 @@ function basic(container: HTMLDivElement): HTMLDivElement {
   const description = document.createElement('p');
   description.className = 'basic__description';
   description.innerHTML =
-    'Improve your English by creating sentences from jumbled words.<br>Enjoy varying difficulty levels, a hint system, and a unique puzzle art style.';
+    'Improve your English by creating sentences from jumbled words.<br>Enjoy varying difficulty levels, a hint system and a unique puzzle art style.';
 
   const startButtonElement = startButton(container);
 

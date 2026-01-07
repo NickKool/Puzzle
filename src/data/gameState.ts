@@ -1,4 +1,4 @@
-import { loadLevelData, getRandomSentence, type LevelFile } from './levelData';
+import { loadLevelData, getFirstSentence, getNextSentence, type LevelFile } from './levelData';
 
 interface GameState {
   currentLevel: number;
@@ -22,7 +22,7 @@ class GameManager {
   async initializeGame(level: number = 1): Promise<void> {
     this.state.currentLevel = level;
     this.state.levelData = await loadLevelData(level);
-    this.state.currentSentence = getRandomSentence(this.state.levelData);
+    this.state.currentSentence = getFirstSentence(this.state.levelData);
     this.state.originalWords = this.state.currentSentence
       .split(' ')
       .filter((word) => word.length > 0);
@@ -77,12 +77,15 @@ class GameManager {
 
   nextSentence(): void {
     if (this.state.levelData) {
-      this.state.currentSentence = getRandomSentence(this.state.levelData);
-      this.state.originalWords = this.state.currentSentence
-        .split(' ')
-        .filter((word) => word.length > 0);
-      this.state.shuffledWords = GameManager.shuffleArray([...this.state.originalWords]);
-      this.state.selectedWords = [];
+      const nextSentence = getNextSentence(this.state.levelData, this.state.currentSentence);
+      if (nextSentence) {
+        this.state.currentSentence = nextSentence;
+        this.state.originalWords = this.state.currentSentence
+          .split(' ')
+          .filter((word) => word.length > 0);
+        this.state.shuffledWords = GameManager.shuffleArray([...this.state.originalWords]);
+        this.state.selectedWords = [];
+      }
     }
   }
 }

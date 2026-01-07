@@ -1,7 +1,9 @@
 import createSourceBlock from '../gameBoard/sourceBlock';
 import createResultBlock from '../gameBoard/resultBlock';
-import createCheckButton from '../gameBoard/checkButton';
+import createCheckButton, { type CheckButtonConfig } from '../gameBoard/checkButton';
+import { createContinueButton, type ContinueButtonConfig } from '../gameBoard/continueButton';
 import { shuffleArray, splitSentence } from '../gameBoard/utils';
+import { gameManager } from '../data/gameState';
 import header from '../page/header';
 
 interface GameState {
@@ -10,15 +12,12 @@ interface GameState {
   selectedWords: string[];
 }
 
-function createGameBoard(sentence: string): HTMLDivElement {
-  const gameState: GameState = {
-    originalWords: splitSentence(sentence),
-    shuffledWords: [],
-    selectedWords: [],
-  };
-
-  gameState.shuffledWords = shuffleArray(gameState.originalWords);
-
+function createGameBoardElements(gameState: GameState): {
+  gameBoard: HTMLDivElement;
+  resultBlock: HTMLDivElement;
+  sourceBlock: HTMLDivElement;
+  headerElement: HTMLElement;
+} {
   const gameBoard = document.createElement('div');
   gameBoard.classList.add('game-board');
 
@@ -34,10 +33,54 @@ function createGameBoard(sentence: string): HTMLDivElement {
   gameBoard.appendChild(resultBlock);
   gameBoard.appendChild(sourceBlock);
 
-  const checkButton = createCheckButton(gameState.selectedWords, gameState.originalWords);
+  return { gameBoard, resultBlock, sourceBlock, headerElement };
+}
+
+function createGameBoardInternal(sentence: string): HTMLDivElement {
+  const gameState: GameState = {
+    originalWords: splitSentence(sentence),
+    shuffledWords: [],
+    selectedWords: [],
+  };
+
+  gameState.shuffledWords = shuffleArray(gameState.originalWords);
+
+  const { gameBoard } = createGameBoardElements(gameState);
+
+  const continueButtonConfig: ContinueButtonConfig = {
+    onContinue: () => {
+      gameManager.nextSentence();
+      const nextSentence = gameManager.getCurrentSentence();
+
+      const newGameState = gameState;
+      newGameState.originalWords = splitSentence(nextSentence);
+      newGameState.shuffledWords = shuffleArray(newGameState.originalWords);
+      newGameState.selectedWords = [];
+
+      const newGameBoardElement = gameBoard;
+      newGameBoardElement.innerHTML = '';
+      const newGameBoard = createGameBoardInternal(nextSentence);
+      newGameBoardElement.replaceWith(newGameBoard);
+    },
+  };
+
+  const continueButton = createContinueButton(continueButtonConfig);
+
+  const checkButtonConfig: CheckButtonConfig = {
+    selectedWords: gameState.selectedWords,
+    originalWords: gameState.originalWords,
+    continueButton,
+  };
+
+  const checkButton = createCheckButton(checkButtonConfig);
+
   gameBoard.appendChild(checkButton);
+  gameBoard.appendChild(continueButton);
 
   return gameBoard;
+}
+function createGameBoard(sentence: string): HTMLDivElement {
+  return createGameBoardInternal(sentence);
 }
 
 export default createGameBoard;

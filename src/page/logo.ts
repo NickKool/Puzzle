@@ -3,7 +3,7 @@ function createLogo(): HTMLDivElement {
   logoContainer.classList.add('logo-container');
 
   const logo = document.createElement('img');
-  logo.src = './public/puzzle.svg';
+  logo.src = '/nickkool-JSFE2025Q3/rss-puzzle/puzzle.svg';
   logo.alt = 'Logo';
   logo.classList.add('logo');
 
