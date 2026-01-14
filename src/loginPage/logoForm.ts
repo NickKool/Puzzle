@@ -22,12 +22,6 @@ function logoForm(onSuccess: () => void): HTMLFormElement {
     localForm(nameForm.input.value, surnameForm.input.value);
     onSuccess();
   });
-  buttonSubmit.addEventListener('mouseenter', () => {
-    buttonSubmit.style.backgroundColor = '#4caf50';
-  });
-  buttonSubmit.addEventListener('mouseleave', () => {
-    buttonSubmit.style.backgroundColor = '';
-  });
 
   formLogo.append(
     nameForm.label,
