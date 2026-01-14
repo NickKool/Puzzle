@@ -226,6 +226,14 @@ body {
 }
 
 .word-card {
+  --char-width: 8px;
+  --base-padding: 40px;
+  --min-width: 60px;
+  --max-width: 300px;
+  --base-font-size: 16px;
+  --min-font-size: 12px;
+  --long-word-threshold: 10;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -234,15 +242,26 @@ body {
   padding: 12px 16px;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 16px;
   font-weight: 500;
   transition: all 0.2s ease;
   user-select: none;
   white-space: nowrap;
   text-align: center;
-  min-width: 60px;
-  max-width: 300px;
   box-sizing: border-box;
+
+  width: clamp(
+    var(--min-width),
+    calc(var(--char-count, 1) * var(--char-width) + var(--base-padding)),
+    var(--max-width)
+  );
+
+  font-size: clamp(
+    var(--min-font-size),
+    calc(
+      var(--base-font-size) - max(0px, (var(--char-count, 1) - var(--long-word-threshold)) * 0.5px)
+    ),
+    var(--base-font-size)
+  );
 }
 
 .word-card:hover {
@@ -337,7 +356,7 @@ body {
 
 /* Word feedback styles */
 .word-card--correct {
-  background-color: #4caf50 !important;
+  background-color: #4caf50;
   border: 2px solid #45a049;
   color: white !important;
   transform: scale(1.05);
@@ -354,17 +373,17 @@ body {
 
 /* Override result container styles */
 .result-words-container .word-card.word-card--correct {
-  background-color: #4caf50 !important;
-  border: 2px solid #45a049 !important;
-  color: white !important;
+  background-color: #4caf50;
+  border: 2px solid #45a049;
+  color: white;
   transform: scale(1.05);
   box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
 }
 
 .result-words-container .word-card.word-card--incorrect {
-  background-color: #f44336 !important;
-  border: 2px solid #d32f2f !important;
-  color: white !important;
+  background-color: #f44336;
+  border: 2px solid #d32f2f;
+  color: white;
   transform: scale(1.05);
   box-shadow: 0 4px 8px rgba(244, 67, 54, 0.3);
 }
