@@ -1,0 +1,37 @@
+{
+  "name": "rss-puzzle",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "prepare": "husky install",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write .",
+    "ci:format": "prettier --check .",
+    "deploy": "gh-pages -d dist --dest rss-puzzle",
+    "predeploy": "npm run build"
+  },
+  "devDependencies": {
+    "eslint-config-airbnb-typescript": "^18.0.0",
+    "eslint-plugin-import": "^2.32.0",
+    "gh-pages": "^6.3.0",
+    "prettier": "^3.7.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js}": [
+      "prettier --write"
+    ],
+    "*.{css,html,json,md}": [
+      "prettier --write"
+    ]
+  },
+  "validate-branch-name": {
+    "pattern": "^(init|feat|fix|chore|style|docs|refactor)/[a-zA-Z0-9_-]+$",
+    "errorMsg": "Branch name must match: init|feat|fix|chore|style|docs|refactor/[a-zA-Z0-9_-]+"
+  }
+}
